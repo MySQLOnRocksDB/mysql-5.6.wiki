@@ -22,7 +22,7 @@ And now we can build using CMake:
 
     mkdir bld
     cd bld
-    cmake .. -DBUILD_CONFIG=mysql_release
+    cmake .. -DMYSQL_MAINTAINER_MODE=1 -DBUILD_CONFIG=mysql_release
     make
 
 For more detailed build instructions, check out the [official wiki](http://dev.mysql.com/doc/internals/en/cmake.html).
