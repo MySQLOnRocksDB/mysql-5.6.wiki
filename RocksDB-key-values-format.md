@@ -9,9 +9,9 @@ Since RocksDB is a key-value storage, the MySQL structured information has to be
       unique(d)
     )
 
-Primary key:
-key: index number, M(a)
-value: NULL-bitmap,b,c,d
+## Primary key
+    key: index number, M(a)
+    value: NULL-bitmap,b,c,d
 
 Primary key stores all data in the table. They key consists of 4 bytes index number followed by the memcmpomarable format if the primary key. Memcomparable format allows ordering of values by using memcmp "c" function. This is much more efficient than writing a custom comparator. The value for the primary key stores the remainder of non-key columns. We do not store key in there since we already store it as a part of a key. However, if any information was lost during conversion to the memcomparable form, we store the restore information there.
 
