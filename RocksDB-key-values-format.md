@@ -1,13 +1,13 @@
 Since RocksDB is a key-value storage, the MySQL structured information has to be encoded in plain key-value form. All data on the instance is stored in a single RocksDB database in flat key-value space. Tables can be distributed between multiple column families. Each table consists of a primary key and potentially a set of secondary keys. Each key has its own unique ID. Let's take a look at an example table and how it is stored in RocksDB:
 
-create table t1 (
- a varchar(50) primary key,
- b integer,
- c varchar(75),
- d varchar(100),
- key(c),
- unique(d)
-)
+    create table t1 (
+      a varchar(50) primary key,
+      b integer,
+      c varchar(75),
+      d varchar(100),
+      key(c),
+      unique(d)
+    )
 
 Primary key:
 key: index number, M(a)
