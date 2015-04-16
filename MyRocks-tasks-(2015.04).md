@@ -11,6 +11,9 @@
 * Optimizer
  * How to implement ha_rocksdb::records_in_range()
 
+* Replication
+ * Read free slave (https://mariadb.atlassian.net/browse/MDEV-7258)
+
 * Repeatable Read isolation level
  * Decide if we implement gap locking or not. Not implementing gap locking means we can't run with statement based binary logging. Currently at Facebook we are not going to implement gap locking and require row based binary logging. (slaves can run with statement based binary logging)
 
