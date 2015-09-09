@@ -8,7 +8,7 @@ sudo apt-get install libgflags-dev libreadline6-dev libncurses5-dev libssl-dev l
 sudo ln -s  /usr/lib/x86_64-linux-gnu/libz.so /usr/lib/libz.so
 ```
 
-``
+```
 git clone https://github.com/MySQLOnRocksDB/mysql-5.6.git
 cd mysql-5.6
 git submodule init
