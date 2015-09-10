@@ -1,4 +1,4 @@
-# Ubuntu 14.04.2 LTS
+# Installing on Ubuntu 14.04.2 LTS
 
 On a fresh AWS Ubuntu 14.04.2 LTS instance:
 ```
@@ -15,4 +15,12 @@ git submodule init
 git submodule update
 cmake . -DCMAKE_BUILD_TYPE=Debug -DWITH_SSL:STRING=system -DWITH_ZLIB:STRING=system -DMYSQL_MAINTAINER_MODE=1
 make -j8
+```
+
+# Installing linkbench
+```
+sudo apt-get install openjdk-7-jdk maven
+git clone https://github.com/facebook/linkbench.git
+cd linkbench;
+mvn clean package -P fast-test
 ```
