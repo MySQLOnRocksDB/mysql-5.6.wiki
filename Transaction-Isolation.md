@@ -66,7 +66,7 @@ Consider an example:
 
 3. trx1> INSERT INTO t1 VALUES (1,'foo');
 4. trx1> COMMIT;
-5. trx2> INSERT INTO t2 VALUES (2,'foo');
+5. trx2> INSERT INTO t1 VALUES (2,'foo');
 ```
 At step#5, trx2 inserts a row with col1=foo. Before writing a record (2,foo),
 it does a range scan starting with {index_nr, 'foo'}. This sees the
