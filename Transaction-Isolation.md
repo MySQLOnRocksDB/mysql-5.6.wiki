@@ -11,7 +11,7 @@
 ## Reads
 
 Reads are done using RocksDB's Snapshots. This provides Snapshot Isolation:
-transaction doesn't see the changes (inserts/updates/deletes) that were done
+transaction doesn't see the changes (inserts/updates/deletes) that were made
 after the transaction was started.
 
 ## Writes
@@ -30,7 +30,7 @@ Another possible failure scenario is as follows:
 4. trx1> attempt to write key_val 
 
 In order to avoid this, transaction that does a write also checks whether there 
-were any changes made to key_val since it has taken a snapshot  (in the above
+were any changes made to key_val since its snapshot was taken (in the above
 example: step #4 checks if there were any changes since step #1).
 
 ## SELECT .. FOR UPDATE
@@ -39,11 +39,12 @@ This uses Transaction::GetForUpdate, which reads using snapshot, but also makes
 a check whether the data that it gets from a snapshot has been modified since 
 the snapshot was taken.
 
+(Note: locks are also taken for PK values that would match but were not found. TODO: elaborate on what this means)
 
-## Unique secondary indexes.
+## Unique secondary indexes
 
 Consider a table:
-```
+```sql
 CREATE TABLE t1 (
   pk INT,
   col1 VARCHAR(32),
@@ -82,5 +83,5 @@ key violations, the lock needs to be {index_nr, col1}.
 Current code solves this by calling GetForUpdate({index_nr, col1}). 
 The call never finds a record, but has a side effect of obtaining a lock on
 this value.
-There is a slight inefficency there: we don't need to make an actual lookup on
-this key, we just need to get a lock.
+There is a slight inefficiency there: we don't need to make an actual lookup on
+this key, we just need to take a lock.
