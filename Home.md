@@ -1,6 +1,46 @@
 # Attention
 MySQL on RocksDB was merged into Facebook public branch. The work is continuing here: https://github.com/facebook/mysql-5.6/ Clone it to get the latest version, don't use MySQLOnRocksDB repo anymore.
 
+## Switching from MyRocks to Facebook Repository ##
+Rename the current origin repository to myrocks. The default upstream server for git is typically named origin.
+
+    git remote rename origin myrocks
+
+Pull in the facebook/mysql-5.6 repository.
+
+For ssh access, run:
+
+    git remote add -f origin git@github.com:facebook/mysql-5.6.git
+    
+For http access, run:
+
+    git remote add -f origin https://github.com/facebook/mysql-5.6.git
+
+Verify you have both myrocks and origin
+
+    git remote -v
+
+The output should look something like:
+
+    myrocks	git@github.com:MySQLOnRocksDB/mysql-5.6.git (fetch)
+    myrocks	git@github.com:MySQLOnRocksDB/mysql-5.6.git (push)
+    origin	git@github.com:facebook/mysql-5.6.git (fetch)
+    origin	git@github.com:facebook/mysql-5.6.git (push)
+
+Update origin to date
+
+    git fetch origin
+
+### Cherry-picking changes ###
+Checkout the facebook/mysql-5.6 tree. Feel free to replace fb-webscalesql-5.6.24.97 with a name of your choice:
+
+    git checkout -b fb-webscalesql-5.6.24.97 origin/webscalesql-5.6.24.97
+
+Then cherry-pick changes from the old branch to the new branch (fb-webscalesql-5.6.24.97)
+
+    git checkout fb-webscalesql-5.6.24.97
+    git cherry-pick <old_branch>
+
 # Overview
 
 This describes how to build and contribute to the MySQL storage engine for RocksDB. The engine is an integration layer to get RocksDB working with MySQL. A lot of the work was done by SkySQL and based on LevelDB and upstream MySQL.  The version of MySQL used here is a fork of Facebook's [MySQL repo](https://github.com/facebook/mysql-5.6).
