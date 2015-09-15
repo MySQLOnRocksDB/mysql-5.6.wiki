@@ -41,6 +41,10 @@ Then cherry-pick changes from the old branch to the new branch (fb-webscalesql-5
     git checkout fb-webscalesql-5.6.24.97
     git cherry-pick <old_branch>
 
+### Remove the old respository ###
+
+    git remote remove myrocks
+
 # Overview
 
 This describes how to build and contribute to the MySQL storage engine for RocksDB. The engine is an integration layer to get RocksDB working with MySQL. A lot of the work was done by SkySQL and based on LevelDB and upstream MySQL.  The version of MySQL used here is a fork of Facebook's [MySQL repo](https://github.com/facebook/mysql-5.6).
