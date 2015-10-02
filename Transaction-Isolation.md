@@ -33,11 +33,11 @@ In order to avoid this, transaction that does a write also checks whether there
 were any changes made to key_val since its snapshot was taken (in the above
 example: step #4 checks if there were any changes since step #1).
 
-## SELECT .. FOR UPDATE
+## SELECT ... FOR UPDATE
 
-This uses Transaction::GetForUpdate, which reads using snapshot, but also makes
-a check whether the data that it gets from a snapshot has been modified since 
-the snapshot was taken.
+This uses Transaction::GetForUpdate, which reads using snapshot, but also does what a write would do:
+- gets an exclusive lock on the row
+- makes a check whether the row that it got from the snapshot has been modified since the snapshot was taken.
 
 (Note: locks are also taken for PK values that would match but were not found. TODO: elaborate on what this means)
 
