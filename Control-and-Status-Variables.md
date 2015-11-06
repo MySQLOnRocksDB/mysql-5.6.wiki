@@ -1,6 +1,13 @@
 ## Compatibility
 rocksdb_strict_collation_exceptions=regex1,regex2,...   - list of patterns of table names which are allowed to have indexes on columns with non-binary collations.
 
+## Making bulk delete trigger a compaction
+``rocksdb_compaction_sequential_deletes`` - RocksDB will trigger compaction for the file if it has more than this number sequential deletes per window
+
+``rocksdb_compaction_sequential_deletes_window`` - Size of the window for counting rocksdb_compaction_sequential_deletes
+
+``compaction_sequential_deletes_file_size`` - Minimum file size required for compaction_sequential_deletes
+
 ## Command variables
 Setting these is a command to do something:
 
