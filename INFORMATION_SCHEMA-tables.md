@@ -1,6 +1,7 @@
-ROCKSDB_PERF_CONTEXT
-ROCKSDB_CFSTATS
-== ROCKSDB_INDEX_FILE_MAP
+## ROCKSDB_PERF_CONTEXT
+## ROCKSDB_CFSTATS
+
+## ROCKSDB_INDEX_FILE_MAP
 
 ```
 MySQL [information_schema]> select * from ROCKSDB_INDEX_FILE_MAP;                                                                  
@@ -14,7 +15,24 @@ MySQL [information_schema]> select * from ROCKSDB_INDEX_FILE_MAP;
 ```
 It looks like (COLUMN_FAMILY, INDEX_NUMBER, SST_NAME) combination is unique.
 
-ROCKSDB_CF_OPTIONS
-ROCKSDB_PERF_CONTEXT_GLOBAL
-ROCKSDB_DBSTATS
-ROCKSDB_DDL
+## ROCKSDB_CF_OPTIONS
+Shows Column Family options being used.
+
+## ROCKSDB_PERF_CONTEXT_GLOBAL
+## ROCKSDB_DBSTATS
+
+```
+MySQL [information_schema]> select * from ROCKSDB_DBSTATS;
++-------------------------+--------+
+| STAT_TYPE               | VALUE  |
++-------------------------+--------+
+| DB_BACKGROUND_ERRORS    |      0 |
+| DB_NUM_SNAPSHOTS        |      0 |
+| DB_OLDEST_SNAPSHOT_TIME |      0 |
+| DB_BLOCK_CACHE_USAGE    | 341993 |
++-------------------------+--------+
+```
+
+## ROCKSDB_DDL
+
+Allows to map dbname.tablename.index_name to (column_family, index_number). The latter are necessary for interpreting the logs and ROCKSDB_INDEX_FILE_MAP.
