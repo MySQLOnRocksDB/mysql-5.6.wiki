@@ -1,0 +1,14 @@
+## Commands
+
+``@@rocksdb_force_flush_memtable_now`` - flush the memtable (for default CF?)
+
+## Status variables
+
+###  Writes to SST tables
+These are global counters that count the total number of entries (like key/value pairs of tombstones) that were put into SST files.
+
+*rocksdb_num_sst_entry_put
+*rocksdb_num_sst_entry_delete
+*rocksdb_num_sst_entry_singledelete
+*rocksdb_num_sst_entry_merge
+*rocksdb_num_sst_entry_other
