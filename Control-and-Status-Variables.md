@@ -1,4 +1,4 @@
-## Configuration
+## Compatibility
 rocksdb_strict_collation_exceptions=regex1,regex2,...   - list of patterns of table names which are allowed to have indexes on columns with non-binary collations.
 
 ## Command variables
@@ -7,8 +7,8 @@ Setting these is a command to do something:
 ``@@rocksdb_force_flush_memtable_now`` - flush the memtable (for default CF?)
 
 ## Other variables
-* rocksdb_default_cf_options
-  Comma-separated list of options.
+* **rocksdb_default_cf_options**
+  Comma-separated list of default options for a column family.
 * rocksdb_db_write_buffer_size
 ```
   // Amount of data to build up in memtables across all column
