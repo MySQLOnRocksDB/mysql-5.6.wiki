@@ -1,3 +1,6 @@
+## Configuration
+rocksdb_strict_collation_exceptions=regex1,regex2,...   - list of patterns of table names which are allowed to have indexes on columns with non-binary collations.
+
 ## Command variables
 Setting these is a command to do something:
 
