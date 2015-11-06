@@ -6,6 +6,17 @@ Setting these is a command to do something:
 
 ``@@rocksdb_force_flush_memtable_now`` - flush the memtable (for default CF?)
 
+## Other variables
+* rocksdb_seconds_between_stat_computes
+rocksdb_db_write_buffer_size
+```
+  // Amount of data to build up in memtables across all column
+  // families before writing to disk.
+  //
+  // This is distinct from write_buffer_size, which enforces a limit
+  // for a single memtable.
+```
+
 ## Status variables
 
 ###  Writes to SST tables
