@@ -36,3 +36,11 @@ MySQL [information_schema]> select * from ROCKSDB_DBSTATS;
 ## ROCKSDB_DDL
 
 Allows to map dbname.tablename.index_name to (column_family, index_number). The latter are necessary for interpreting the logs and ROCKSDB_INDEX_FILE_MAP.
+```
++--------------+------------+----------------+------------+---------------+--------------+------------+-------------------+---------+
+| TABLE_SCHEMA | TABLE_NAME | PARTITION_NAME | INDEX_NAME | COLUMN_FAMILY | INDEX_NUMBER | INDEX_TYPE | KV_FORMAT_VERSION | CF      |
++--------------+------------+----------------+------------+---------------+--------------+------------+-------------------+---------+                      
+| test         | tbl1       | NULL           | PRIMARY    |             0 |          259 |          1 |                10 | default |
+| test         | tbl1       | NULL           | col1       |             0 |          260 |          2 |                10 | default |
++--------------+------------+----------------+------------+---------------+--------------+------------+-------------------+---------+
+```
